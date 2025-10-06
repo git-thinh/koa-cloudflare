@@ -1,0 +1,19 @@
+{
+  "name": "koa-cloudflare",
+  "scripts": {
+    "dev": "wrangler pages dev dist --live-reload --local",
+    "build": "esbuild --bundle --platform=node src/index.js --format=esm --outfile=dist/_worker.js",
+    "preview": "wrangler pages dev",
+    "deploy": "wrangler pages deploy --commit-dirty=true --project-name=koa-cloudflare ./dist",
+    "golive": "yarn build && yarn deploy",
+    "signin": "wrangler login",
+    "signout": "wrangler logout"
+  },
+  "dependencies": {
+    "koa": "^3.0.1",
+    "koa-cloudflare-workers-adapter": "^0.0.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.39.0"
+  }
+}
